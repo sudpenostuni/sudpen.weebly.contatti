@@ -1,0 +1,8 @@
+{
+  "name": "contatti sudpen.weebly",
+  "description": "pagina contatti sito web sudpen",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

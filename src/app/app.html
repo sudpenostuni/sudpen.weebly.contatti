@@ -1,0 +1,1048 @@
+<main id="sudpen-contatti-embed" class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 text-zinc-900 font-sans antialiased">
+
+  <!-- TOAST NOTIFICHE FEEDBACK -->
+  @if (toastMessage()) {
+    <div
+      id="toast-notification"
+      class="fixed bottom-5 right-5 z-50 max-w-md bg-zinc-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-zinc-700 flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold tracking-wide animate-fade-in"
+      role="status"
+    >
+      <div class="flex items-center gap-2.5">
+        <mat-icon class="text-[#ff6b00] !text-xl">check_circle</mat-icon>
+        <span>{{ toastMessage() }}</span>
+      </div>
+      <button
+        type="button"
+        (click)="dismissToast()"
+        class="text-zinc-400 hover:text-white transition p-1 cursor-pointer"
+        aria-label="Chiudi notifica"
+      >
+        <mat-icon class="!text-base">close</mat-icon>
+      </button>
+    </div>
+  }
+
+  <!-- HEADER EMBED CONTATTI (Ottimizzato per integrarsi senza traumi in Weebly) -->
+  <header class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+    <!-- Badge Brand Storico & Presidio Territoriale -->
+    <div class="inline-flex items-center gap-2 bg-orange-50 border border-[#ff6b00]/25 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#e56000] mb-3.5 shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-[#ff6b00] animate-pulse"></span>
+      <span>SUDPEN • OSTUNI (BR) • MONOPOLI (BA) • MOLA DI BARI (BA)</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-zinc-950">
+      Contatti & Sedi Ufficiali
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-600 mt-2.5 leading-relaxed font-normal">
+      Tipografia digitale, legatoria artigianale e centro copie dal 1983. Trova la sede o lo showroom più vicino a te e seleziona una località per visualizzare mappa, tempi di percorrenza e comuni serviti.
+    </p>
+
+    <!-- Indicatore di Stato Apertura Sede Centrale in Tempo Reale -->
+    <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-zinc-100/90 border border-zinc-200 text-xs sm:text-sm">
+      <span
+        class="w-2.5 h-2.5 rounded-full shrink-0"
+        [class.bg-emerald-500]="ostuniStoreStatus().isOpen"
+        [class.bg-amber-500]="!ostuniStoreStatus().isOpen"
+      ></span>
+      <strong class="font-bold text-zinc-900">{{ ostuniStoreStatus().label }}:</strong>
+      <span class="text-zinc-600">{{ ostuniStoreStatus().details }}</span>
+    </div>
+  </header>
+
+  <!-- CANALI DI CONTATTO RAPIDO (Pulsanti Direct Click-to-Action) -->
+  <section aria-label="Canali di contatto immediato" class="mb-10 sm:mb-14">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      
+      <!-- CANALE 1: WHATSAPP VELOCE (Primario) -->
+      <a
+        id="quick-contact-whatsapp-btn"
+        [href]="business.whatsappLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-emerald-50 to-emerald-100/60 rounded-3xl border border-emerald-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+            <mat-icon class="!text-2xl">chat</mat-icon>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-200/70 text-emerald-800">
+            Risposta Rapida
+          </span>
+        </div>
+        <div class="mt-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Canale Ufficiale WhatsApp</span>
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-900 mt-0.5 tracking-tight">
+            {{ business.whatsapp }}
+          </h3>
+          <p class="text-xs text-zinc-600 mt-1">
+            Invio file PDF, preventivi express tesi e risposte immediate.
+          </p>
+        </div>
+        <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 group-hover:text-emerald-950 uppercase tracking-wide">
+          <span>Avvia Chat su WhatsApp</span>
+          <mat-icon class="!text-sm group-hover:translate-x-1 transition-transform">arrow_forward</mat-icon>
+        </div>
+      </a>
+
+      <!-- CANALE 2: TELEFONO SEDE OSTUNI -->
+      <a
+        id="quick-contact-phone-btn"
+        [href]="'tel:' + business.phoneRaw"
+        class="group relative flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-orange-50 to-orange-100/60 rounded-3xl border border-[#ff6b00]/25 shadow-xs hover:shadow-md hover:border-[#ff6b00]/40 transition-all duration-200"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#ff6b00] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+            <mat-icon class="!text-2xl">call</mat-icon>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-orange-200/70 text-[#b34700]">
+            Sede Ostuni
+          </span>
+        </div>
+        <div class="mt-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#b34700]">Telefono Fisso Officina</span>
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-900 mt-0.5 tracking-tight">
+            {{ business.phone }}
+          </h3>
+          <p class="text-xs text-zinc-600 mt-1">
+            Assistenza telefonica attiva negli orari di negozio ad Ostuni.
+          </p>
+        </div>
+        <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#b34700] group-hover:text-zinc-950 uppercase tracking-wide">
+          <span>Chiama Subito</span>
+          <mat-icon class="!text-sm group-hover:translate-x-1 transition-transform">arrow_forward</mat-icon>
+        </div>
+      </a>
+
+      <!-- CANALE 3: EMAIL COMMERCIALE -->
+      <a
+        id="quick-contact-email-btn"
+        [href]="'mailto:' + business.email"
+        class="group relative flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-zinc-50 to-zinc-100/80 rounded-3xl border border-zinc-200 shadow-xs hover:shadow-md hover:border-zinc-300 transition-all duration-200"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+            <mat-icon class="!text-2xl">mail</mat-icon>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-zinc-200 text-zinc-800">
+            Email & Ordini
+          </span>
+        </div>
+        <div class="mt-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-zinc-600">Posta Elettronica</span>
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 mt-0.5 tracking-tight break-all">
+            {{ business.email }}
+          </h3>
+          <p class="text-xs text-zinc-600 mt-1">
+            Per preventivi articolati, bandi, enti e file pesanti.
+          </p>
+        </div>
+        <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-zinc-800 group-hover:text-zinc-950 uppercase tracking-wide">
+          <span>Invia un'Email</span>
+          <mat-icon class="!text-sm group-hover:translate-x-1 transition-transform">arrow_forward</mat-icon>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SELETTORE GENERALE TERRITORIALE (IL MOTORE DINAMICO DELLA PAGINA) -->
+  <nav aria-label="Selettore sede e area territoriale" class="mb-8 sm:mb-10">
+    <div class="bg-white border border-zinc-200 rounded-3xl p-3 sm:p-4 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 px-1">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-[#ff6b00] !text-lg">tune</mat-icon>
+          <span class="text-xs font-black uppercase tracking-wider text-zinc-700">
+            Seleziona la tua area geografica di riferimento:
+          </span>
+        </div>
+        <span class="text-[11px] font-semibold text-zinc-400">
+          Lo switch aggiorna schede, mappa satellitare, comuni collegati e form
+        </span>
+      </div>
+
+      <!-- Pulsanti Switch Sedi -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button
+          type="button"
+          id="switch-btn-ostuni"
+          (click)="selectLocation('ostuni')"
+          class="flex flex-col items-center justify-center p-3 rounded-2xl border text-center transition-all cursor-pointer"
+          [class.bg-orange-50]="selectedLocationTab() === 'ostuni'"
+          [class.border-[#ff6b00]]="selectedLocationTab() === 'ostuni'"
+          [class.text-[#b34700]]="selectedLocationTab() === 'ostuni'"
+          [class.shadow-xs]="selectedLocationTab() === 'ostuni'"
+          [class.bg-zinc-50]="selectedLocationTab() !== 'ostuni'"
+          [class.border-zinc-200]="selectedLocationTab() !== 'ostuni'"
+          [class.text-zinc-700]="selectedLocationTab() !== 'ostuni'"
+        >
+          <div class="flex items-center gap-1 text-xs font-black uppercase tracking-tight">
+            <mat-icon class="!text-sm">store</mat-icon>
+            <span>Ostuni</span>
+          </div>
+          <span class="text-[10px] text-zinc-500 mt-0.5">Sede & Produzione</span>
+        </button>
+
+        <button
+          type="button"
+          id="switch-btn-monopoli"
+          (click)="selectLocation('monopoli')"
+          class="flex flex-col items-center justify-center p-3 rounded-2xl border text-center transition-all cursor-pointer"
+          [class.bg-blue-50]="selectedLocationTab() === 'monopoli'"
+          [class.border-blue-600]="selectedLocationTab() === 'monopoli'"
+          [class.text-blue-900]="selectedLocationTab() === 'monopoli'"
+          [class.shadow-xs]="selectedLocationTab() === 'monopoli'"
+          [class.bg-zinc-50]="selectedLocationTab() !== 'monopoli'"
+          [class.border-zinc-200]="selectedLocationTab() !== 'monopoli'"
+          [class.text-zinc-700]="selectedLocationTab() !== 'monopoli'"
+        >
+          <div class="flex items-center gap-1 text-xs font-black uppercase tracking-tight">
+            <mat-icon class="!text-sm">school</mat-icon>
+            <span>Monopoli</span>
+          </div>
+          <span class="text-[10px] text-zinc-500 mt-0.5">Showroom Tesi</span>
+        </button>
+
+        <button
+          type="button"
+          id="switch-btn-mola"
+          (click)="selectLocation('mola')"
+          class="flex flex-col items-center justify-center p-3 rounded-2xl border text-center transition-all cursor-pointer"
+          [class.bg-purple-50]="selectedLocationTab() === 'mola'"
+          [class.border-purple-600]="selectedLocationTab() === 'mola'"
+          [class.text-purple-900]="selectedLocationTab() === 'mola'"
+          [class.shadow-xs]="selectedLocationTab() === 'mola'"
+          [class.bg-zinc-50]="selectedLocationTab() !== 'mola'"
+          [class.border-zinc-200]="selectedLocationTab() !== 'mola'"
+          [class.text-zinc-700]="selectedLocationTab() !== 'mola'"
+        >
+          <div class="flex items-center gap-1 text-xs font-black uppercase tracking-tight">
+            <mat-icon class="!text-sm">auto_stories</mat-icon>
+            <span>Mola di Bari</span>
+          </div>
+          <span class="text-[10px] text-zinc-500 mt-0.5">Showroom Tesi</span>
+        </button>
+
+        <button
+          type="button"
+          id="switch-btn-all"
+          (click)="selectLocation('all')"
+          class="flex flex-col items-center justify-center p-3 rounded-2xl border text-center transition-all cursor-pointer"
+          [class.bg-zinc-900]="selectedLocationTab() === 'all'"
+          [class.border-zinc-900]="selectedLocationTab() === 'all'"
+          [class.text-white]="selectedLocationTab() === 'all'"
+          [class.shadow-xs]="selectedLocationTab() === 'all'"
+          [class.bg-zinc-50]="selectedLocationTab() !== 'all'"
+          [class.border-zinc-200]="selectedLocationTab() !== 'all'"
+          [class.text-zinc-700]="selectedLocationTab() !== 'all'"
+        >
+          <div class="flex items-center gap-1 text-xs font-black uppercase tracking-tight">
+            <mat-icon class="!text-sm">map</mat-icon>
+            <span>Tutte le Sedi</span>
+          </div>
+          <span class="text-[10px]" [class.text-zinc-300]="selectedLocationTab() === 'all'" [class.text-zinc-500]="selectedLocationTab() !== 'all'">
+            Visione Globale
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEZIONE CARDS DELLE 3 SEDI CON EVIDENZIAZIONE DINAMICA -->
+  <section aria-label="Schede Sedi e Showroom" class="mb-12 sm:mb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 border-b border-zinc-200 pb-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff6b00]">
+          <mat-icon class="!text-base">apartment</mat-icon>
+          <span>Punti Ufficiali SUDPEN</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900 mt-1">
+          I 3 Presidi Fisici sul Territorio
+        </h2>
+      </div>
+      <span class="text-xs text-zinc-500">
+        Clicca su qualsiasi sede per visualizzare la mappa e i comuni limitrofi
+      </span>
+    </div>
+
+    <!-- GRIGLIA CARDS -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- 1. SEDE CENTRALE OSTUNI -->
+      <article
+        id="location-card-ostuni"
+        class="bg-white rounded-3xl border transition-all duration-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between"
+        [class.border-[#ff6b00]]="selectedLocationTab() === 'ostuni'"
+        [class.ring-2]="selectedLocationTab() === 'ostuni'"
+        [class.ring-[#ff6b00]/20]="selectedLocationTab() === 'ostuni'"
+        [class.border-zinc-200]="selectedLocationTab() !== 'ostuni'"
+      >
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-orange-100 text-[#b34700] border border-[#ff6b00]/20">
+              <mat-icon class="!text-sm">store</mat-icon>
+              <span>Sede & Laboratorio</span>
+            </div>
+            <button
+              type="button"
+              (click)="selectLocation('ostuni')"
+              class="text-xs font-bold px-3 py-1 rounded-full border transition cursor-pointer"
+              [class.bg-[#ff6b00]]="selectedLocationTab() === 'ostuni'"
+              [class.text-white]="selectedLocationTab() === 'ostuni'"
+              [class.border-[#ff6b00]]="selectedLocationTab() === 'ostuni'"
+              [class.bg-orange-50]="selectedLocationTab() !== 'ostuni'"
+              [class.text-[#b34700]]="selectedLocationTab() !== 'ostuni'"
+              [class.border-[#ff6b00]/30]="selectedLocationTab() !== 'ostuni'"
+            >
+              {{ selectedLocationTab() === 'ostuni' ? 'Attiva sulla Mappa' : 'Seleziona Sede' }}
+            </button>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+            Ostuni (BR)
+          </h3>
+          <p class="text-xs font-semibold text-[#e56000] mt-0.5">
+            {{ business.headquarters.landmark }}
+          </p>
+
+          <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-700">
+            <!-- Indirizzo -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">pin_drop</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Indirizzo:</strong>
+                <span>{{ business.headquarters.address }}</span>
+              </div>
+            </div>
+
+            <!-- Orari -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">schedule</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Orari di Apertura:</strong>
+                <span>{{ business.headquarters.hours }}</span>
+              </div>
+            </div>
+
+            <!-- Recapiti -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">phone_iphone</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Contatti:</strong>
+                <span>Tel. {{ business.phone }} • WhatsApp {{ business.whatsapp }}</span>
+              </div>
+            </div>
+
+            <!-- Servizi in sede -->
+            <div class="pt-3 border-t border-zinc-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">
+                Capacità produttiva:
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg bg-orange-50 text-[#b34700] text-[11px] font-medium">Stampa Tesi in 24/48h</span>
+                <span class="px-2 py-0.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-medium">Centro Copie B/N e Colori</span>
+                <span class="px-2 py-0.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-medium">Plotter CAD Grandi Formati</span>
+                <span class="px-2 py-0.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-medium">Cartoleria Seven/Invicta/Comix</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Azioni Sede Ostuni -->
+        <div class="mt-6 pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2">
+          <a
+            [href]="business.headquarters.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-xs"
+          >
+            <mat-icon class="!text-sm text-[#ff6b00]">directions</mat-icon>
+            <span>Naviga</span>
+          </a>
+          <button
+            type="button"
+            (click)="copyToClipboard(business.headquarters.address, 'Sede Ostuni')"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition cursor-pointer"
+          >
+            <mat-icon class="!text-sm">content_copy</mat-icon>
+            <span>Copia</span>
+          </button>
+          <a
+            [href]="business.headquarters.reviewUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-amber-700 bg-amber-50 hover:bg-amber-100 text-xs font-bold transition ml-auto"
+            title="Leggi o lascia una recensione su Google"
+          >
+            <mat-icon class="!text-sm text-amber-500">star</mat-icon>
+            <span>Recensioni</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. SHOWROOM MONOPOLI -->
+      @let mono = business.showrooms[0];
+      <article
+        id="location-card-monopoli"
+        class="bg-white rounded-3xl border transition-all duration-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between"
+        [class.border-blue-600]="selectedLocationTab() === 'monopoli'"
+        [class.ring-2]="selectedLocationTab() === 'monopoli'"
+        [class.ring-blue-600/20]="selectedLocationTab() === 'monopoli'"
+        [class.border-zinc-200]="selectedLocationTab() !== 'monopoli'"
+      >
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-800 border border-blue-200">
+              <mat-icon class="!text-sm">school</mat-icon>
+              <span>{{ mono.badge }}</span>
+            </div>
+            <button
+              type="button"
+              (click)="selectLocation('monopoli')"
+              class="text-xs font-bold px-3 py-1 rounded-full border transition cursor-pointer"
+              [class.bg-blue-600]="selectedLocationTab() === 'monopoli'"
+              [class.text-white]="selectedLocationTab() === 'monopoli'"
+              [class.border-blue-600]="selectedLocationTab() === 'monopoli'"
+              [class.bg-blue-50]="selectedLocationTab() !== 'monopoli'"
+              [class.text-blue-800]="selectedLocationTab() !== 'monopoli'"
+              [class.border-blue-300]="selectedLocationTab() !== 'monopoli'"
+            >
+              {{ selectedLocationTab() === 'monopoli' ? 'Attiva sulla Mappa' : 'Seleziona Sede' }}
+            </button>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+            Monopoli (BA)
+          </h3>
+          <p class="text-xs font-semibold text-blue-700 mt-0.5">
+            {{ mono.landmark }}
+          </p>
+
+          <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-700">
+            <!-- Indirizzo -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">pin_drop</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Indirizzo:</strong>
+                <span>{{ mono.address }}</span>
+              </div>
+            </div>
+
+            <!-- Orari -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">schedule</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Orari di Apertura:</strong>
+                <span>{{ mono.hours }}</span>
+              </div>
+            </div>
+
+            <!-- Funzione Showroom -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">visibility</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Funzione:</strong>
+                <span>{{ mono.purpose }}</span>
+              </div>
+            </div>
+
+            <!-- Vantaggi -->
+            <div class="pt-3 border-t border-zinc-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">
+                Punto strategico:
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-800 text-[11px] font-medium">Campionari carte e copertine</span>
+                <span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-800 text-[11px] font-medium">Consulenza personalizzata tesi</span>
+                <span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-800 text-[11px] font-medium">Ritiro senza andare a Ostuni</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Azioni Showroom Monopoli -->
+        <div class="mt-6 pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2">
+          <a
+            [href]="mono.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-xs"
+          >
+            <mat-icon class="!text-sm text-[#ff6b00]">directions</mat-icon>
+            <span>Naviga</span>
+          </a>
+          <button
+            type="button"
+            (click)="copyToClipboard(mono.address, 'Showroom Monopoli')"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition cursor-pointer"
+          >
+            <mat-icon class="!text-sm">content_copy</mat-icon>
+            <span>Copia</span>
+          </button>
+          <a
+            [href]="business.whatsappLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-emerald-800 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold transition ml-auto"
+          >
+            <mat-icon class="!text-sm text-emerald-600">chat</mat-icon>
+            <span>Info WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. SHOWROOM MOLA DI BARI -->
+      @let mola = business.showrooms[1];
+      <article
+        id="location-card-mola"
+        class="bg-white rounded-3xl border transition-all duration-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between"
+        [class.border-purple-600]="selectedLocationTab() === 'mola'"
+        [class.ring-2]="selectedLocationTab() === 'mola'"
+        [class.ring-purple-600/20]="selectedLocationTab() === 'mola'"
+        [class.border-zinc-200]="selectedLocationTab() !== 'mola'"
+      >
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-purple-50 text-purple-800 border border-purple-200">
+              <mat-icon class="!text-sm">auto_stories</mat-icon>
+              <span>{{ mola.badge }}</span>
+            </div>
+            <button
+              type="button"
+              (click)="selectLocation('mola')"
+              class="text-xs font-bold px-3 py-1 rounded-full border transition cursor-pointer"
+              [class.bg-purple-600]="selectedLocationTab() === 'mola'"
+              [class.text-white]="selectedLocationTab() === 'mola'"
+              [class.border-purple-600]="selectedLocationTab() === 'mola'"
+              [class.bg-purple-50]="selectedLocationTab() !== 'mola'"
+              [class.text-purple-800]="selectedLocationTab() !== 'mola'"
+              [class.border-purple-300]="selectedLocationTab() !== 'mola'"
+            >
+              {{ selectedLocationTab() === 'mola' ? 'Attiva sulla Mappa' : 'Seleziona Sede' }}
+            </button>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+            Mola di Bari (BA)
+          </h3>
+          <p class="text-xs font-semibold text-purple-700 mt-0.5">
+            {{ mola.landmark }}
+          </p>
+
+          <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-700">
+            <!-- Indirizzo -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">pin_drop</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Indirizzo:</strong>
+                <span>{{ mola.address }}</span>
+              </div>
+            </div>
+
+            <!-- Orari -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">schedule</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Orari di Apertura:</strong>
+                <span>{{ mola.hours }}</span>
+              </div>
+            </div>
+
+            <!-- Funzione -->
+            <div class="flex items-start gap-2.5">
+              <mat-icon class="text-zinc-400 !text-lg shrink-0 mt-0.5">touch_app</mat-icon>
+              <div>
+                <strong class="text-zinc-900 block font-semibold">Funzione:</strong>
+                <span>{{ mola.purpose }}</span>
+              </div>
+            </div>
+
+            <!-- Vantaggi -->
+            <div class="pt-3 border-t border-zinc-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">
+                Vicinanza atenei baresi:
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-800 text-[11px] font-medium">A 20 min da Campus & Politecnico Bari</span>
+                <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-800 text-[11px] font-medium">Scelta finiture con operatore</span>
+                <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-800 text-[11px] font-medium">Ritiro tesi e bozze di stampa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Azioni Showroom Mola -->
+        <div class="mt-6 pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2">
+          <a
+            [href]="mola.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-xs"
+          >
+            <mat-icon class="!text-sm text-[#ff6b00]">directions</mat-icon>
+            <span>Naviga</span>
+          </a>
+          <button
+            type="button"
+            (click)="copyToClipboard(mola.address, 'Showroom Mola di Bari')"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition cursor-pointer"
+          >
+            <mat-icon class="!text-sm">content_copy</mat-icon>
+            <span>Copia</span>
+          </button>
+          <a
+            [href]="business.whatsappLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-emerald-800 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold transition ml-auto"
+          >
+            <mat-icon class="!text-sm text-emerald-600">chat</mat-icon>
+            <span>Info WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MAPPA INTERATTIVA MULTI-SEDE DINAMICA (Spostamento Dinamico in base allo Switch) -->
+  <section aria-label="Mappa Dinamica Sedi SUDPEN" class="mb-12 sm:mb-16">
+    <div class="bg-white rounded-3xl border border-zinc-200 p-5 sm:p-7 shadow-xs">
+      
+      <!-- Testata Mappa con Pulsanti Rapidi di Spostamento Sede -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5 pb-4 border-b border-zinc-100">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff6b00]">
+            <mat-icon class="!text-base">location_searching</mat-icon>
+            <span>Mappa Dinamica & Navigazione GPS</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-zinc-950 mt-1">
+            {{ activeTerritory().locationName }}
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-600 mt-0.5">
+            {{ activeTerritory().address }}
+          </p>
+        </div>
+
+        <!-- Selettore Veloce Direttamente Sopra la Mappa -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            (click)="selectLocation('ostuni')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
+            [class.bg-[#ff6b00]]="selectedLocationTab() === 'ostuni'"
+            [class.text-white]="selectedLocationTab() === 'ostuni'"
+            [class.bg-zinc-100]="selectedLocationTab() !== 'ostuni'"
+            [class.text-zinc-700]="selectedLocationTab() !== 'ostuni'"
+          >
+            <mat-icon class="!text-xs">pin_drop</mat-icon>
+            <span>1. Ostuni</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="selectLocation('monopoli')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
+            [class.bg-blue-600]="selectedLocationTab() === 'monopoli'"
+            [class.text-white]="selectedLocationTab() === 'monopoli'"
+            [class.bg-zinc-100]="selectedLocationTab() !== 'monopoli'"
+            [class.text-zinc-700]="selectedLocationTab() !== 'monopoli'"
+          >
+            <mat-icon class="!text-xs">pin_drop</mat-icon>
+            <span>2. Monopoli</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="selectLocation('mola')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
+            [class.bg-purple-600]="selectedLocationTab() === 'mola'"
+            [class.text-white]="selectedLocationTab() === 'mola'"
+            [class.bg-zinc-100]="selectedLocationTab() !== 'mola'"
+            [class.text-zinc-700]="selectedLocationTab() !== 'mola'"
+          >
+            <mat-icon class="!text-xs">pin_drop</mat-icon>
+            <span>3. Mola di Bari</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="selectLocation('all')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
+            [class.bg-zinc-900]="selectedLocationTab() === 'all'"
+            [class.text-white]="selectedLocationTab() === 'all'"
+            [class.bg-zinc-100]="selectedLocationTab() !== 'all'"
+            [class.text-zinc-700]="selectedLocationTab() !== 'all'"
+          >
+            <mat-icon class="!text-xs">public</mat-icon>
+            <span>Tutte</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Container Iframe Mappa con Centratura Dinamica -->
+      <div class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-100 relative shadow-inner">
+        <iframe
+          [src]="dynamicMapUrl()"
+          [title]="'Mappa Google di ' + activeTerritory().locationName"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-full transition-opacity duration-300"
+        ></iframe>
+      </div>
+
+      <!-- Barra Dati e Azioni della Posizione Attiva sotto la Mappa -->
+      <div class="mt-4 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 text-zinc-600">
+          <mat-icon class="!text-base text-zinc-400">schedule</mat-icon>
+          <span><strong>Orari di riferimento:</strong> {{ activeTerritory().hours }}</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            [href]="activeTerritory().googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition"
+          >
+            <mat-icon class="!text-sm text-[#ff6b00]">open_in_new</mat-icon>
+            <span>Apri su Google Maps</span>
+          </a>
+          <button
+            type="button"
+            (click)="copyToClipboard(activeTerritory().address, activeTerritory().locationName)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition cursor-pointer"
+          >
+            <mat-icon class="!text-sm">content_copy</mat-icon>
+            <span>Copia Indirizzo</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEZIONE SEO LOCALE: POSIZIONE STRATEGICA E RAGGIUNGIBILITÀ (SOSTITUZIONE DINAMICA DELLE LOCALITÀ) -->
+  <section aria-label="Posizione Strategica e Località Collegate" class="mb-12 sm:mb-16 bg-gradient-to-b from-orange-50/40 via-white to-zinc-50 border border-zinc-200 rounded-3xl p-6 sm:p-9 shadow-xs">
+    
+    <!-- Testata del Riquadro Territoriale Reattivo -->
+    <div class="max-w-4xl mb-7">
+      <div class="inline-flex items-center gap-2 bg-orange-100/70 border border-[#ff6b00]/25 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider text-[#b34700] mb-2">
+        <mat-icon class="!text-sm">route</mat-icon>
+        <span>{{ activeTerritory().macroArea }}</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-zinc-950 mt-1">
+        Posizione Strategica: {{ activeTerritory().heading }}
+      </h2>
+      <p class="text-xs sm:text-sm font-semibold text-[#e56000] mt-1">
+        {{ activeTerritory().subtitle }}
+      </p>
+      <p class="text-xs sm:text-sm text-zinc-600 mt-2.5 leading-relaxed">
+        {{ activeTerritory().description }}
+      </p>
+
+      <!-- Punti di Forza di questa specifica sede -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        @for (strength of activeTerritory().keyStrengths; track strength) {
+          <div class="flex items-center gap-2 text-xs font-semibold text-zinc-800 bg-white/80 px-3 py-1.5 rounded-xl border border-zinc-200/80">
+            <mat-icon class="!text-base text-[#ff6b00] shrink-0">check_circle</mat-icon>
+            <span>{{ strength }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Griglia Dinamica delle Località Collegate e Tempi di Percorrenza -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-black uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+          <mat-icon class="!text-sm text-[#ff6b00]">near_me</mat-icon>
+          <span>Località collegate e tempi medi di arrivo:</span>
+        </span>
+        <span class="text-[11px] text-zinc-500 font-semibold">
+          Aggiornato per: <strong class="text-zinc-900">{{ activeTerritory().tabLabel }}</strong>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        @for (town of activeTerritory().towns; track town.name) {
+          <div class="bg-white rounded-2xl p-3.5 border border-zinc-200 shadow-2xs hover:border-[#ff6b00]/50 hover:shadow-xs transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-bold text-zinc-900 truncate">{{ town.name }}</span>
+              <span class="text-[10px] font-black uppercase text-[#e56000] bg-orange-50 px-2 py-0.5 rounded-md shrink-0">
+                {{ town.distance }}
+              </span>
+            </div>
+            <span class="text-[10px] text-zinc-500 block mt-1 truncate">
+              {{ town.note }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Direttrici Viarie e Parole Chiave SEO Locale collegate all'area -->
+    <div class="pt-5 border-t border-zinc-200/80">
+      <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">
+        Copertura Territoriale e Principali Direttrici di Traffico:
+      </span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-zinc-600">
+        @for (directive of activeTerritory().seoDirectives; track directive) {
+          <div class="flex items-start gap-2 bg-white/60 p-2.5 rounded-xl border border-zinc-200/60">
+            <mat-icon class="!text-sm text-[#ff6b00] shrink-0 mt-0.5">navigation</mat-icon>
+            <span class="leading-relaxed">{{ directive }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MODULO DI CONTATTO & RICHIESTA INFORMAZIONI (SINCRONIZZATO CON LO SWITCH) -->
+  <section aria-label="Modulo di richiesta informazioni" class="mb-12 sm:mb-16">
+    <div class="bg-gradient-to-b from-white to-zinc-50 rounded-3xl border border-zinc-200 p-6 sm:p-10 shadow-xs">
+      
+      <div class="max-w-2xl mx-auto text-center mb-6">
+        <span class="text-xs font-black uppercase tracking-[0.2em] text-[#ff6b00] block mb-1">
+          Scrivici Direttamente
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-950">
+          Richiedi Informazioni o Preventivo
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-1.5">
+          Compila i campi qui sotto. Puoi scegliere se inoltrare la richiesta tramite modulo o inviarla istantaneamente su WhatsApp già formattata.
+        </p>
+
+        <!-- Indicatore di Sede Preselezionata dal Navigatore -->
+        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-zinc-100 border border-zinc-200 text-zinc-800">
+          <mat-icon class="!text-sm text-[#ff6b00]">place</mat-icon>
+          <span>Sede selezionata: <strong>{{ activeTerritory().locationName }}</strong></span>
+        </div>
+      </div>
+
+      @if (formSubmitted()) {
+        <!-- Messaggio di Conferma -->
+        <div class="max-w-xl mx-auto p-6 sm:p-8 bg-emerald-50 border border-emerald-200 rounded-3xl text-center">
+          <div class="w-14 h-14 bg-emerald-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <mat-icon class="!text-3xl">check_circle</mat-icon>
+          </div>
+          <h3 class="text-xl font-black text-emerald-950 uppercase tracking-tight">
+            Richiesta Registrata con Successo!
+          </h3>
+          <p class="text-xs sm:text-sm text-emerald-800 mt-2 leading-relaxed">
+            Grazie per averci contattato. Il nostro staff verificherà la tua richiesta e ti risponderà al più presto. Se hai urgenza, puoi scriverci direttamente su WhatsApp al <strong>391 7972545</strong>.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              [href]="business.whatsappLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black uppercase tracking-wider transition shadow-xs"
+            >
+              <mat-icon class="!text-base">chat</mat-icon>
+              <span>Apri Chat WhatsApp Ora</span>
+            </a>
+            <button
+              type="button"
+              (click)="resetForm()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-zinc-800 border border-zinc-200 text-xs font-bold transition hover:bg-zinc-100 cursor-pointer"
+            >
+              <span>Invia un altro messaggio</span>
+            </button>
+          </div>
+        </div>
+      } @else {
+        <!-- Form Reattivo -->
+        <form [formGroup]="contactForm" class="max-w-2xl mx-auto space-y-5">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Nome e Cognome -->
+            <div>
+              <label for="input-full-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Nome e Cognome <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="input-full-name"
+                type="text"
+                formControlName="fullName"
+                placeholder="Es. Marco Rossi"
+                class="w-full px-4 py-3 bg-white rounded-2xl border border-zinc-200 text-sm focus:outline-hidden focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/20 transition"
+              />
+              @if (contactForm.controls.fullName.touched && contactForm.controls.fullName.invalid) {
+                <span class="text-[11px] text-red-600 font-medium mt-1 block">Inserisci il tuo nome</span>
+              }
+            </div>
+
+            <!-- Recapito Telefono o Email -->
+            <div>
+              <label for="input-contact-method" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Telefono / WhatsApp o Email <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="input-contact-method"
+                type="text"
+                formControlName="contactMethod"
+                placeholder="Es. 340 1234567 oppure email"
+                class="w-full px-4 py-3 bg-white rounded-2xl border border-zinc-200 text-sm focus:outline-hidden focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/20 transition"
+              />
+              @if (contactForm.controls.contactMethod.touched && contactForm.controls.contactMethod.invalid) {
+                <span class="text-[11px] text-red-600 font-medium mt-1 block">Inserisci un recapito valido</span>
+              }
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Sede di Riferimento -->
+            <div>
+              <label for="select-preferred-location" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Sede di Ritiro o Assistenza
+              </label>
+              <select
+                id="select-preferred-location"
+                formControlName="preferredLocation"
+                class="w-full px-4 py-3 bg-white rounded-2xl border border-zinc-200 text-sm focus:outline-hidden focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/20 transition cursor-pointer"
+              >
+                <option value="ostuni">Sede Centrale - Ostuni (Via Cavalieri di Vittorio Veneto)</option>
+                <option value="monopoli">Showroom Tesi - Monopoli (Via Aurelio Sereno)</option>
+                <option value="mola">Showroom Tesi - Mola di Bari (Piazza Eroi del Mare)</option>
+              </select>
+            </div>
+
+            <!-- Tipologia di Servizio -->
+            <div>
+              <label for="select-service-type" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Servizio d'Interesse
+              </label>
+              <select
+                id="select-service-type"
+                formControlName="serviceType"
+                class="w-full px-4 py-3 bg-white rounded-2xl border border-zinc-200 text-sm focus:outline-hidden focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/20 transition cursor-pointer"
+              >
+                <option value="tesi">Stampa & Rilegatura Tesi di Laurea</option>
+                <option value="stampe">Stampe da file e Centro Copie</option>
+                <option value="grafica">Volantini, Locandine o Biglietti da Visita</option>
+                <option value="cartoleria">Cartoleria, Scuola o Ufficio</option>
+                <option value="altro">Altra richiesta / Informazioni generali</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Messaggio / Dettagli -->
+          <div>
+            <label for="textarea-message" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+              Messaggio o Dettagli Richiesta <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="textarea-message"
+              formControlName="message"
+              rows="4"
+              placeholder="Scrivi cosa desideri stampare, il numero di pagine o copie, la data di consegna desiderata o qualsiasi domanda..."
+              class="w-full px-4 py-3 bg-white rounded-2xl border border-zinc-200 text-sm focus:outline-hidden focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/20 transition"
+            ></textarea>
+            @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+              <span class="text-[11px] text-red-600 font-medium mt-1 block">Scrivi il tuo messaggio per consentirci di aiutarti</span>
+            }
+          </div>
+
+          <!-- Privacy Checkbox -->
+          <div class="flex items-start gap-2.5 pt-1">
+            <input
+              id="checkbox-privacy"
+              type="checkbox"
+              formControlName="privacy"
+              class="mt-1 rounded border-zinc-300 text-[#ff6b00] focus:ring-[#ff6b00] cursor-pointer"
+            />
+            <label for="checkbox-privacy" class="text-xs text-zinc-600 select-none cursor-pointer">
+              Acconsento al trattamento dei dati personali forniti per ricevere risposta a questa richiesta, nel rispetto del GDPR e della normativa sulla privacy.
+            </label>
+          </div>
+
+          <!-- Pulsanti di Azione / Invio -->
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <!-- Invia via WhatsApp -->
+            <button
+              type="button"
+              id="btn-send-whatsapp"
+              (click)="sendViaWhatsApp()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition cursor-pointer shadow-xs"
+            >
+              <mat-icon class="!text-lg">chat</mat-icon>
+              <span>Invia Subito su WhatsApp</span>
+            </button>
+
+            <!-- Invia tramite modulo standard -->
+            <button
+              type="button"
+              id="btn-send-inquiry"
+              (click)="submitForm()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-black text-white px-6 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+            >
+              <mat-icon class="!text-lg text-[#ff6b00]">send</mat-icon>
+              <span>Invia Richiesta Form</span>
+            </button>
+          </div>
+
+        </form>
+      }
+
+    </div>
+  </section>
+
+  <!-- FAQ CONTATTI E SERVIZI -->
+  <section aria-label="Domande Frequenti" class="mb-10 sm:mb-14">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="text-xs font-black uppercase tracking-[0.2em] text-[#ff6b00] block mb-1">
+        Hai Domande?
+      </span>
+      <h3 class="text-xl sm:text-3xl font-black uppercase tracking-tight text-zinc-950">
+        Domande Frequenti su Sedi e Consegne
+      </h3>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-3">
+      @for (faq of faqs; track $index) {
+        <div class="bg-white rounded-2xl border border-zinc-200 overflow-hidden transition">
+          <button
+            type="button"
+            (click)="toggleFaq($index)"
+            class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-zinc-900 hover:text-[#b34700] transition cursor-pointer select-none"
+          >
+            <span>{{ faq.q }}</span>
+            <mat-icon
+              class="!text-lg text-zinc-400 transition-transform duration-200 shrink-0"
+              [class.rotate-180]="activeFaq() === $index"
+            >
+              expand_more
+            </mat-icon>
+          </button>
+          @if (activeFaq() === $index) {
+            <div class="px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 bg-zinc-50/50">
+              {{ faq.a }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- FOOTER EMBED MINIMALE & CREDITI AZIENDALI -->
+  <footer class="pt-6 border-t border-zinc-200 text-center text-xs text-zinc-500">
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
+      <strong class="text-zinc-800 font-bold">{{ business.legalName }}</strong>
+      <span>•</span>
+      <span>P.IVA / Sede Ostuni (BR)</span>
+      <span>•</span>
+      <span>Tel. <a [href]="'tel:' + business.phoneRaw" class="text-zinc-700 hover:text-zinc-950 font-semibold">{{ business.phone }}</a></span>
+      <span>•</span>
+      <span>WhatsApp: <a [href]="business.whatsappLink" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 font-bold">{{ business.whatsapp }}</a></span>
+    </div>
+    <p class="text-[11px] text-zinc-400">
+      Sito Ufficiale SUDPEN • Ostuni • Monopoli • Mola di Bari • Servizi di Tipografia, Centro Copie e Stampa Tesi
+    </p>
+  </footer>
+
+</main>
