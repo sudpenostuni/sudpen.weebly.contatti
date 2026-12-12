@@ -62,7 +62,7 @@ export const SUDPEN_INFO: BusinessInfo = {
     city: 'Ostuni',
     province: 'BR',
     zip: '72017',
-    hours: 'Lun - Sab 08:30 - 13:00 / 16:30 - 20:00 (Giov. pom. chiuso)',
+    hours: 'Lun - Ven 08:30 - 13:00 / 16:30 - 20:00 | Sab 08:30 - 13:00 (Sab. pom. chiuso)',
     googleMapsUrl: 'https://g.page/legatoriasudpen?gm',
     reviewUrl: 'https://g.page/sudpen/review?mt',
     landmark: 'A pochi passi dal centro storico e dalla villa comunale di Ostuni',

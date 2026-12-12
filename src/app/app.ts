@@ -62,7 +62,7 @@ export class App {
         'Ostuni è il cuore produttivo di SUDPEN: in Via Cavalieri di Vittorio Veneto 56 realizziamo stampe digitali ad alta definizione, grandi formati CAD, cartoleria di marca e rilegature tesi espresse in 24/48h. Posizione baricentrica a pochi minuti dalla Superstrada SS379 Bari-Brindisi e dalle arterie provinciali.',
       locationName: 'Sede Centrale Ostuni',
       address: 'Via Cavalieri di Vittorio Veneto, 56 - 72017 Ostuni (BR)',
-      hours: 'Lun - Sab: 08:30 - 13:00 / 16:30 - 20:00 (Giovedì pomeriggio chiuso)',
+      hours: 'Lun - Ven: 08:30 - 13:00 / 16:30 - 20:00 • Sab: 08:30 - 13:00 (Sabato pomeriggio chiuso)',
       googleMapsUrl: 'https://g.page/legatoriasudpen?gm',
       rawEmbedMapUrl:
         'https://maps.google.com/maps?q=Via%20Cavalieri%20di%20Vittorio%20Veneto%2C%2056%2C%2072017%20Ostuni%20BR&t=&z=16&ie=UTF8&iwloc=&output=embed',
@@ -154,7 +154,7 @@ export class App {
         'SUDPEN garantisce una presenza capillare in Puglia: la grande capacità produttiva della storica sede centrale di Ostuni è affiancata dallo showroom strategico di Mola di Bari, consentendo a studenti, professionisti e aziende di ordinare, visionare e ritirare su tutta la fascia costiera da Bari a Brindisi, includendo Monopoli, Polignano, Fasano e l’entroterra.',
       locationName: 'Rete Territoriale SUDPEN (2 Punti Ufficiali)',
       address: 'Ostuni (Via Cav. di Vittorio Veneto 56) • Mola di Bari (Piazza Eroi del Mare 13)',
-      hours: 'Ostuni: Lun-Sab 08:30-13:00 / 16:30-20:00 • Mola di Bari: Lun-Ven 17:00-19:30',
+      hours: 'Ostuni: Lun-Ven 08:30-13:00 / 16:30-20:00, Sab 08:30-13:00 • Mola di Bari: Lun-Ven 17:00-19:30',
       googleMapsUrl: 'https://g.page/legatoriasudpen?gm',
       rawEmbedMapUrl:
         'https://maps.google.com/maps?q=40.89,17.33&t=&z=10&ie=UTF8&iwloc=&output=embed',
@@ -250,7 +250,7 @@ export class App {
     },
     {
       q: 'Quali sono gli orari della sede centrale di Ostuni?',
-      a: 'La sede centrale di Ostuni (Via Cavalieri di Vittorio Veneto 56) è aperta dal Lunedì al Sabato dalle 08:30 alle 13:00 e dalle 16:30 alle 20:00 (il Giovedì pomeriggio è chiusa per riposo infrasettimanale). Lo showroom di Mola di Bari è attivo dal Lunedì al Venerdì dalle 17:00 alle 19:30.',
+      a: 'La sede centrale di Ostuni (Via Cavalieri di Vittorio Veneto 56) è aperta dal Lunedì al Venerdì dalle 08:30 alle 13:00 e dalle 16:30 alle 20:00, e il Sabato mattina dalle 08:30 alle 13:00 (Sabato pomeriggio e Domenica chiusa). Lo showroom di Mola di Bari è attivo dal Lunedì al Venerdì dalle 17:00 alle 19:30.',
     },
     {
       q: 'Quali servizi di copisteria e cartoleria offrite a Ostuni?',
@@ -274,11 +274,11 @@ export class App {
       };
     }
 
-    if (day === 4 && currentMin >= 13 * 60) {
+    if (day === 6 && currentMin >= 13 * 60) {
       return {
         isOpen: false,
-        label: 'Chiuso (Giovedì pomeriggio)',
-        details: 'Riapre Venerdì mattina alle 08:30.',
+        label: 'Chiuso (Sabato pomeriggio)',
+        details: 'Riapre Lunedì mattina alle 08:30. WhatsApp sempre attivo al 391 7972545.',
       };
     }
 
@@ -291,7 +291,10 @@ export class App {
       return {
         isOpen: true,
         label: 'Aperto adesso ad Ostuni',
-        details: 'Orario mattutino fino alle 13:00 (Riapre alle 16:30).',
+        details:
+          day === 6
+            ? 'Orario mattutino del Sabato fino alle 13:00 (Sabato pomeriggio chiuso).'
+            : 'Orario mattutino fino alle 13:00 (Riapre alle 16:30).',
       };
     }
 
