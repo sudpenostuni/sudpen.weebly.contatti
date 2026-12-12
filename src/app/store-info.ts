@@ -70,19 +70,6 @@ export const SUDPEN_INFO: BusinessInfo = {
   },
   showrooms: [
     {
-      id: 'monopoli',
-      city: 'Monopoli',
-      address: 'Via Aurelio Sereno 1/E, Monopoli (BA)',
-      street: 'Via Aurelio Sereno 1/E',
-      province: 'BA',
-      hours: 'Lunedì - Venerdì: 17:00 - 20:00',
-      purpose: 'Campionari materiali, scelta copertine, ordini e ritiro tesi di laurea',
-      badge: 'Showroom Tesi & Ordini',
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Via+Aurelio+Sereno+1%2FE+Monopoli',
-      landmark: 'Comodo da raggiungere dalla stazione e dal centro di Monopoli',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=Via%20Aurelio%20Sereno%201%2FE%2C%2070043%20Monopoli%20BA&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    },
-    {
       id: 'mola',
       city: 'Mola di Bari',
       address: 'Piazza degli Eroi del Mare 13, Mola di Bari (BA)',

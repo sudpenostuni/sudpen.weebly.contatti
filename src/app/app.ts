@@ -12,7 +12,7 @@ export interface NearbyTown {
 }
 
 export interface TerritoryArea {
-  id: 'all' | 'ostuni' | 'monopoli' | 'mola';
+  id: 'all' | 'ostuni' | 'mola';
   tabLabel: string;
   badgeLabel: string;
   heading: string;
@@ -46,11 +46,11 @@ export class App {
   private readonly sanitizer = inject(DomSanitizer);
   readonly business: BusinessInfo = SUDPEN_INFO;
 
-  // Switch delle Sedi: 'all' | 'ostuni' | 'monopoli' | 'mola'
-  readonly selectedLocationTab = signal<'all' | 'ostuni' | 'monopoli' | 'mola'>('ostuni');
+  // Switch delle Sedi: 'all' | 'ostuni' | 'mola'
+  readonly selectedLocationTab = signal<'all' | 'ostuni' | 'mola'>('ostuni');
 
   // Mappa di Dettaglio Territoriale e SEO Locale per ciascuna sede
-  readonly territoryMap: Record<'all' | 'ostuni' | 'monopoli' | 'mola', TerritoryArea> = {
+  readonly territoryMap: Record<'all' | 'ostuni' | 'mola', TerritoryArea> = {
     ostuni: {
       id: 'ostuni',
       tabLabel: 'Sede Ostuni',
@@ -78,14 +78,15 @@ export class App {
         { name: 'Rosa Marina & Pilone', distance: '10 min', note: 'Litorale nord' },
         { name: 'Torre Pozzelle & Costa Merlata', distance: '12 min', note: 'Litorale sud' },
         { name: 'Fasano Centro', distance: '15 min', note: 'Lungo la SS16' },
+        { name: 'Monopoli', distance: '25 min', note: 'Via SS379 / SS16 Nord' },
         { name: 'Francavilla Fontana', distance: '25 min', note: 'Via SP28' },
         { name: 'Latiano & Mesagne', distance: '25 min', note: 'Via SS7 Appia' },
         { name: 'Brindisi Capoluogo', distance: '25 min', note: 'Superstrada SS379' },
       ],
       seoDirectives: [
         'Provincia di Brindisi: Ostuni, Carovigno, Ceglie Messapica, San Vito dei Normanni, Fasano, Cisternino, San Michele Salentino, Francavilla Fontana, Brindisi.',
-        'Valle d’Itria: Cisternino, Locorotondo, Martina Franca, colline dell’Alto Salento.',
-        'Litorale Adriatico: Villanova, Rosa Marina, Pilone, Torre Santa Sabina, Torre Canne.',
+        'Valle d’Itria e Sud Barese: Cisternino, Locorotondo, Martina Franca, Monopoli, Alberobello.',
+        'Litorale Adriatico: Villanova, Rosa Marina, Pilone, Torre Santa Sabina, Torre Canne, Savelletri.',
         'Collegamenti viari rapidi: Superstrada SS379 Bari-Lecce (uscita Ostuni), SS16 Adriatica, SP22 Ostuni-Ceglie.',
       ],
       keyStrengths: [
@@ -93,49 +94,6 @@ export class App {
         'Stampa e rilegatura tesi in 24/48 ore',
         'Forniture complete cartoleria Seven, Invicta, Comix, Pilot, Stabilo',
         'Parcheggio agevole e vicinanza al centro storico',
-      ],
-    },
-    monopoli: {
-      id: 'monopoli',
-      tabLabel: 'Showroom Monopoli',
-      badgeLabel: 'Nuovo Showroom Tesi & Ordini',
-      heading: 'Costa dei Trulli & Sud Barese',
-      macroArea: 'Bacino Costa dei Trulli, Sud Barese ed Entroterra delle Murge',
-      subtitle: 'Nuovo Showroom Tesi, Campionari Carte/Copertine e Ritiro Ordini',
-      description:
-        'Lo showroom di Monopoli in Via Aurelio Sereno 1/E è il punto d’appoggio strategico per studenti universitari, professionisti e cittadini della Costa dei Trulli e dell’entroterra murgese. Permette di toccare con mano le finiture delle tesi e ritirare stampe senza dover raggiungere la sede di Ostuni.',
-      locationName: 'Showroom Tesi Monopoli',
-      address: 'Via Aurelio Sereno 1/E, 70043 Monopoli (BA)',
-      hours: 'Lunedì - Venerdì: 17:00 - 20:00',
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Via+Aurelio+Sereno+1%2FE+Monopoli',
-      rawEmbedMapUrl:
-        'https://maps.google.com/maps?q=Via%20Aurelio%20Sereno%201%2FE%2C%2070043%20Monopoli%20BA&t=&z=16&ie=UTF8&iwloc=&output=embed',
-      phoneOrContact: 'WhatsApp 391 7972545 (Assistenza Diretta)',
-      towns: [
-        { name: 'Monopoli Centro & Stazione', distance: '2 min', note: 'Raggiungibile comodamente a piedi' },
-        { name: 'Polignano a Mare', distance: '8 min', note: 'Lungo la Statale SS16 Nord' },
-        { name: 'Fasano Centro & Pezze di Greco', distance: '10 min', note: 'Lungo la Statale SS16 Sud' },
-        { name: 'Castellana Grotte', distance: '12 min', note: 'Direttrice SP237 delle Grotte' },
-        { name: 'Conversano', distance: '12 min', note: 'Direttrice SP101' },
-        { name: 'Putignano', distance: '18 min', note: 'Via SP237' },
-        { name: 'Alberobello', distance: '20 min', note: 'Canale di Pirro / Valle d’Itria' },
-        { name: 'Locorotondo', distance: '20 min', note: 'Direttrice SP134' },
-        { name: 'Savelletri & Torre Canne', distance: '12 min', note: 'Litorale adriatico' },
-        { name: 'Noci', distance: '22 min', note: 'Via SP161' },
-        { name: 'Cisternino', distance: '22 min', note: 'Collina Valle d’Itria' },
-        { name: 'Stazione Bari Centrale', distance: '25 min', note: 'Treno Regionale Diretto' },
-      ],
-      seoDirectives: [
-        'Costa dei Trulli: Monopoli, Polignano a Mare, Capitolo, Savelletri, Torre Canne.',
-        'Terra dei Trulli e delle Grotte: Castellana Grotte, Conversano, Putignano, Alberobello, Noci, Locorotondo.',
-        'Asse Universitario SS16: Punto strategico per studenti pendolari tra Bari, Taranto e Brindisi.',
-        'Accesso rapido: Uscite SS16 Monopoli Nord e Monopoli Centro, a pochi passi dal centro murattiano.',
-      ],
-      keyStrengths: [
-        'Visione dal vivo di tutti i campionari carte speciali e copertine tesi',
-        'Consulenza personalizzata su incisioni oro, argento e caratteri speciali',
-        'Punto di ritiro ordini comodo senza spostarsi fino a Ostuni',
-        'Orario serale (17:00 - 20:00) ideale per studenti e lavoratori',
       ],
     },
     mola: {
@@ -166,14 +124,16 @@ export class App {
         { name: 'Torre a Mare', distance: '8 min', note: 'Lungo la SS16 Nord' },
         { name: 'Triggiano & Capurso', distance: '14 min', note: 'Via SP60 / SS100' },
         { name: 'Polignano a Mare', distance: '12 min', note: 'Lungo la SS16 Sud' },
+        { name: 'Monopoli', distance: '18 min', note: 'Lungo la SS16 Sud' },
         { name: 'Conversano', distance: '12 min', note: 'Direttrice SP65' },
+        { name: 'Castellana Grotte', distance: '20 min', note: 'Via Conversano / SP237' },
         { name: 'Casamassima & Polo LUM', distance: '18 min', note: 'Via SP84 / SS100' },
         { name: 'Valenzano & Campus Agraria', distance: '18 min', note: 'Via SP84' },
       ],
       seoDirectives: [
         'Atenei Baresi: Università degli Studi di Bari Aldo Moro, Politecnico di Bari, Campus Universitario di Via Amendola, LUM Casamassima.',
-        'Area Metropolitana di Bari: Mola di Bari, Rutigliano, Noicàttaro, Triggiano, Capurso, Valenzano, Casamassima.',
-        'Costa Barese: Torre a Mare, San Giorgio, Polignano a Mare.',
+        'Area Metropolitana di Bari: Mola di Bari, Rutigliano, Noicàttaro, Triggiano, Capurso, Valenzano, Casamassima, Conversano.',
+        'Costa Barese e Sud Barese: Torre a Mare, San Giorgio, Polignano a Mare, Monopoli, Castellana Grotte.',
         'Viabilità diretta: Tangenziale di Bari / SS16 Adriatica uscita Mola di Bari Centro/Lungomare.',
       ],
       keyStrengths: [
@@ -185,43 +145,43 @@ export class App {
     },
     all: {
       id: 'all',
-      tabLabel: 'Tutte le Sedi (3)',
+      tabLabel: 'Tutte le Sedi (2)',
       badgeLabel: 'Presidio Regionale Integrato',
       heading: 'Puglia Centrale: Bari, Costa dei Trulli & Alto Salento',
       macroArea: 'Rete Integrata SUDPEN lungo tutto l’asse adriatico Bari-Brindisi',
-      subtitle: 'Sede Centrale Ostuni • Showroom Monopoli • Showroom Mola di Bari',
+      subtitle: 'Sede Centrale Ostuni • Showroom Mola di Bari',
       description:
-        'SUDPEN garantisce una presenza capillare in Puglia: la grande capacità produttiva della storica sede centrale di Ostuni è affiancata dai due showroom strategici di Monopoli e Mola di Bari, consentendo a studenti, professionisti e aziende di ordinare, visionare e ritirare su tutta la fascia costiera e nell’entroterra.',
-      locationName: 'Rete Territoriale SUDPEN (3 Punti Ufficiali)',
-      address: 'Ostuni (Via Cav. di Vittorio Veneto 56) • Monopoli (Via A. Sereno 1/E) • Mola di Bari (Piazza Eroi del Mare 13)',
-      hours: 'Ostuni: Lun-Sab 08:30-13:00 / 16:30-20:00 • Monopoli e Mola: Lun-Ven 17:00-19:30/20:00',
+        'SUDPEN garantisce una presenza capillare in Puglia: la grande capacità produttiva della storica sede centrale di Ostuni è affiancata dallo showroom strategico di Mola di Bari, consentendo a studenti, professionisti e aziende di ordinare, visionare e ritirare su tutta la fascia costiera da Bari a Brindisi, includendo Monopoli, Polignano, Fasano e l’entroterra.',
+      locationName: 'Rete Territoriale SUDPEN (2 Punti Ufficiali)',
+      address: 'Ostuni (Via Cav. di Vittorio Veneto 56) • Mola di Bari (Piazza Eroi del Mare 13)',
+      hours: 'Ostuni: Lun-Sab 08:30-13:00 / 16:30-20:00 • Mola di Bari: Lun-Ven 17:00-19:30',
       googleMapsUrl: 'https://g.page/legatoriasudpen?gm',
       rawEmbedMapUrl:
-        'https://maps.google.com/maps?q=40.86,17.22&t=&z=10&ie=UTF8&iwloc=&output=embed',
+        'https://maps.google.com/maps?q=40.89,17.33&t=&z=10&ie=UTF8&iwloc=&output=embed',
       phoneOrContact: 'WhatsApp 391 7972545 • Tel. 0831 331209 • Email sudpenostuni@gmail.com',
       towns: [
         { name: 'Ostuni (Sede Centrale)', distance: 'Produzione', note: 'Via Cavalieri di Vittorio Veneto 56' },
-        { name: 'Monopoli (Showroom)', distance: 'Punto Ritiro', note: 'Via Aurelio Sereno 1/E' },
         { name: 'Mola di Bari (Showroom)', distance: 'Punto Ritiro', note: 'Piazza degli Eroi del Mare 13' },
         { name: 'Bari (Ateneo & Politecnico)', distance: '18-20 min', note: 'Vicinissimo a Mola di Bari' },
-        { name: 'Polignano a Mare', distance: '8-12 min', note: 'Tra Monopoli e Mola di Bari' },
-        { name: 'Fasano & Pezze di Greco', distance: '10-15 min', note: 'Tra Ostuni e Monopoli' },
+        { name: 'Polignano a Mare', distance: '12 min', note: 'Lungo la SS16 da Mola di Bari' },
+        { name: 'Monopoli', distance: '18-25 min', note: 'Lungo la SS16 tra Mola e Ostuni' },
+        { name: 'Fasano & Pezze di Greco', distance: '10-15 min', note: 'Lungo la SS16 da Ostuni' },
         { name: 'Carovigno & San Vito', distance: '10-15 min', note: 'A pochi km da Ostuni' },
         { name: 'Ceglie Messapica', distance: '12 min', note: 'Valle d’Itria / Ostuni' },
         { name: 'Cisternino & Locorotondo', distance: '15-20 min', note: 'Valle d’Itria' },
-        { name: 'Rutigliano & Noicàttaro', distance: '8-10 min', note: 'Vicinissimi a Mola' },
-        { name: 'Castellana & Putignano', distance: '12-18 min', note: 'Vicinissimi a Monopoli' },
+        { name: 'Rutigliano & Noicàttaro', distance: '8-10 min', note: 'Vicinissimi a Mola di Bari' },
+        { name: 'Castellana & Conversano', distance: '12-20 min', note: 'Sud Barese / Mola di Bari' },
         { name: 'Brindisi Capoluogo', distance: '25 min', note: 'Superstrada SS379 da Ostuni' },
       ],
       seoDirectives: [
         'Provincia di Brindisi: Ostuni, Carovigno, Ceglie Messapica, Fasano, Cisternino, San Vito dei Normanni, San Michele Salentino, Brindisi.',
-        'Provincia di Bari: Monopoli, Mola di Bari, Polignano a Mare, Bari Città, Campus, Politecnico, Rutigliano, Noicàttaro, Castellana Grotte.',
+        'Provincia di Bari: Mola di Bari, Bari Città, Campus, Politecnico, Polignano a Mare, Monopoli, Rutigliano, Noicàttaro, Conversano, Castellana Grotte.',
         'Valle d’Itria e Alto Salento: Alberobello, Locorotondo, Martina Franca, Francavilla Fontana.',
         'Asse Viario Adriatico: Superstrada SS379 e Statale SS16 Bari-Brindisi-Lecce.',
       ],
       keyStrengths: [
-        '3 sedi fisiche operative distribuite tra Bari, Monopoli e Ostuni',
-        'Stampa rapida tesi di laurea in 24/48h con consegna nel punto a te più comodo',
+        '2 sedi fisiche operative tra Ostuni e Mola di Bari al servizio di tutta l’area da Bari a Brindisi',
+        'Stampa rapida tesi di laurea in 24/48h con consegna nel punto a te più comodo o spedizione',
         'Assistenza WhatsApp diretta al 391 7972545 con preventivi immediati',
         'Oltre 40 anni di esperienza artigianale nella legatoria e tipografia',
       ],
@@ -256,7 +216,7 @@ export class App {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(5)],
     }),
-    preferredLocation: new FormControl<'ostuni' | 'monopoli' | 'mola'>('ostuni', {
+    preferredLocation: new FormControl<'ostuni' | 'mola'>('ostuni', {
       nonNullable: true,
     }),
     serviceType: new FormControl<string>('tesi', {
@@ -277,8 +237,8 @@ export class App {
   // Domande Frequenti (FAQ)
   readonly faqs: FaqItem[] = [
     {
-      q: 'Come funzionano i nuovi showroom di Monopoli e Mola di Bari?',
-      a: 'Nei nostri showroom dedicati agli studenti universitari puoi toccare con mano tutti i campionari di carte pregiate e rivestimenti (similpelle incisa, seta, velluto, tela), configurare l’ordine della tua tesi e concordare il ritiro vicino alla tua città o all’università, senza recarti a Ostuni.',
+      q: 'Come funziona lo showroom di Mola di Bari?',
+      a: 'Nel nostro showroom di Mola di Bari (Piazza degli Eroi del Mare 13), dedicato agli studenti universitari dell’area barese e della costa, puoi toccare con mano tutti i campionari di carte pregiate e rivestimenti (similpelle incisa, seta, velluto, tela), configurare l’ordine della tua tesi e concordare il ritiro vicino alla tua città o all’università, senza recarti a Ostuni.',
     },
     {
       q: 'Posso inviare i file per la stampa direttamente via WhatsApp o Email?',
@@ -290,7 +250,7 @@ export class App {
     },
     {
       q: 'Quali sono gli orari della sede centrale di Ostuni?',
-      a: 'La sede centrale di Ostuni (Via Cavalieri di Vittorio Veneto 56) è aperta dal Lunedì al Sabato dalle 08:30 alle 13:00 e dalle 16:30 alle 20:00 (il Giovedì pomeriggio è chiusa per riposo infrasettimanale). Gli showroom di Monopoli e Mola sono attivi dal Lunedì al Venerdì dalle 17:00.',
+      a: 'La sede centrale di Ostuni (Via Cavalieri di Vittorio Veneto 56) è aperta dal Lunedì al Sabato dalle 08:30 alle 13:00 e dalle 16:30 alle 20:00 (il Giovedì pomeriggio è chiusa per riposo infrasettimanale). Lo showroom di Mola di Bari è attivo dal Lunedì al Venerdì dalle 17:00 alle 19:30.',
     },
     {
       q: 'Quali servizi di copisteria e cartoleria offrite a Ostuni?',
@@ -359,7 +319,7 @@ export class App {
   });
 
   // Metodo centralizzato di selezione sede: sincronizza switch, mappa, riquadro SEO e modulo contatti
-  selectLocation(loc: 'all' | 'ostuni' | 'monopoli' | 'mola'): void {
+  selectLocation(loc: 'all' | 'ostuni' | 'mola'): void {
     this.selectedLocationTab.set(loc);
 
     // Se si seleziona una sede specifica, sincronizza anche il modulo contatti
@@ -388,7 +348,6 @@ export class App {
 
     const locationLabels: Record<string, string> = {
       ostuni: 'Sede Centrale - Ostuni (Via Cavalieri di Vittorio Veneto)',
-      monopoli: 'Showroom Tesi - Monopoli (Via Aurelio Sereno)',
       mola: 'Showroom Tesi - Mola di Bari (Piazza Eroi del Mare)',
     };
 
